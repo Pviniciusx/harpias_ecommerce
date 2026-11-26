@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entre ou crie sua conta BeWater e gerencie seu carrinho Dark Mar.">
+    <title>Conta &amp; Carrinho | BeWater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Aviso promocional interativo -->
+    <div class="header">
+        <p>
+            <span>🌊 Use o cupom <strong>BEWATER10</strong> no carrinho abaixo para garantir 10% de desconto</span>
+            <button type="button" class="coupon-pill" data-copiar-cupom="BEWATER10" title="Clique para copiar o cupom">
+                BEWATER10 <span>📋</span>
+            </button>
+        </p>
+    </div>
+
+    <!-- Menu para navegar pelo site -->
+    <nav class="navbar" aria-label="Menu de navegação">
+        <a href="Index.html" class="navbar-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 17c3-6 7-11 14-13-2 5-2 9 1 13H3Z" stroke-linejoin="round"/>
+                <path d="M2 20c2.5-1 5-1 7.5 0s5 1 7.5 0 3.5-1 5 0" stroke-linecap="round"/>
+            </svg>
+            <span>BE WATER</span>
+        </a>
+        <div class="navbar-links">
+            <a href="Index.html#filosofia">Instinto Tubarão</a>
+            <a href="Produtos.html">Coleção</a>
+            <a href="Index.html#fluxo-diario">Fluxo Diário</a>
+            <a href="Index.html#contato">Contato</a>
+            <a href="Admin.html">Painel Admin</a>
+            <a href="Cadastro.html#conta" aria-current="page" class="nav-cart-btn">
+                <span>Conta &amp; Carrinho</span>
+                <span class="nav-cart-badge" data-contador-carrinho-nav>0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Área principal da página de cadastro e carrinho -->
+    <main class="account-page" id="conta">
+        <header class="account-heading">
+            <p class="eyebrow">ACESSO &amp; ARSENAL</p>
+            <h1>Sua Conta e Seleção</h1>
+            <p>Autentique-se para acessar o Comando Administrativo ou revise seus equipamentos escolhidos abaixo.</p>
+        </header>
+
+        <div class="account-layout">
+            <section class="account-panel" aria-labelledby="login-title">
+                <h2 id="login-title">Entrar</h2>
+                <p class="account-description">Acesse com o e-mail e a senha cadastrados neste navegador para abrir o Dashboard.</p>
+                <form class="account-form" id="formulario-login">
+                    <label for="login-email">E-mail</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
+
+                    <label for="login-senha">Senha</label>
+                    <input id="login-senha" name="password" type="password" autocomplete="current-password" required minlength="8" pattern="(?=.*\p{L})(?=.*\p{N})(?=.*[^\p{L}\p{N}\s])\S{8,}" title="Use pelo menos 8 caracteres, com letras, números e símbolos, sem espaços." aria-describedby="login-password-help">
+                    <small id="login-password-help">Mínimo de 8 caracteres, com letras, números e símbolos.</small>
+
+                    <button class="form-submit" type="submit">Entrar no Sistema</button>
+                    <p class="form-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="account-panel" aria-labelledby="register-title">
+                <h2 id="register-title">Criar cadastro</h2>
+                <p class="account-description">Conta salva com criptografia PBKDF2 localmente no navegador.</p>
+                <form class="register-form" id="formulario-cadastro">
+                    <label for="cadastro-nome">Nome completo</label>
+                    <input id="cadastro-nome" name="name" type="text" autocomplete="name" placeholder="Como quer ser chamado" required minlength="2">
+
+                    <label for="cadastro-email">E-mail</label>
+                    <input id="cadastro-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
+
+                    <label for="cadastro-senha">Senha</label>
+                    <input id="cadastro-senha" name="password" type="password" autocomplete="new-password" required minlength="8" pattern="(?=.*\p{L})(?=.*\p{N})(?=.*[^\p{L}\p{N}\s])\S{8,}" title="Use pelo menos 8 caracteres, com letras, números e símbolos, sem espaços." aria-describedby="password-help">
+                    <small id="password-help">Use pelo menos 8 caracteres, com letras, números e símbolos (ex: Tubarao@2026).</small>
+
+                    <button class="form-submit" type="submit">Criar Conta BeWater</button>
+                    <p class="form-feedback" id="register-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="account-panel cart-panel" aria-labelledby="cart-title">
+                <div class="cart-heading">
+                    <div>
+                        <p class="eyebrow">SUA SELEÇÃO</p>
+                        <h2 id="cart-title">Carrinho <span id="quantidade-carrinho">(0)</span></h2>
+                    </div>
+                    <a class="cart-continue" href="Produtos.html">Continuar explorando a coleção →</a>
+                </div>
+                <p class="cart-feedback" id="mensagem-carrinho" role="status" aria-live="polite"></p>
+                <ul class="cart-items" id="itens-carrinho" aria-label="Produtos no carrinho"></ul>
+                <p class="cart-empty" id="carrinho-vazio">Seu carrinho está vazio. Explore a coleção Dark Mar e escolha seus equipamentos.</p>
+
+                <div class="cart-coupon-box">
+                    <input type="text" id="input-cupom" placeholder="Cupom (ex: BEWATER10)" maxlength="20" aria-label="Código de cupom">
+                    <button type="button" id="btn-aplicar-cupom">Aplicar Cupom</button>
+                </div>
+
+                <div class="cart-summary">
+                    <span>Total do Pedido</span>
+                    <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+
+                <div class="cart-actions-row">
+                    <button class="clear-cart" id="limpar-carrinho" type="button">Limpar carrinho</button>
+                    <button class="form-submit" id="finalizar-pedido" type="button" style="padding: 0 28px; margin-top: 0;">Finalizar Pedido →</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="brand" href="Index.html">◉ BE WATER // DARK MAR</a>
+                <p>Equipamentos de hidratação e alta performance para quem se destaca como um tubarão entre os demais. Seja fluido, seja implacável.</p>
+            </div>
+            <div class="footer-links">
+                <h2>Navegar</h2>
+                <a href="Index.html#filosofia">Instinto Tubarão</a>
+                <a href="Produtos.html">Coleção</a>
+                <a href="Index.html#fluxo-diario">Fluxo Diário</a>
+                <a href="Admin.html">Painel Admin</a>
+            </div>
+            <div class="footer-contact">
+                <h2>Contato</h2>
+                <a href="mailto:ola@bewater.com.br">ola@bewater.com.br</a>
+                <a href="tel:+551140000000">+55 11 4000-0000</a>
+                <span>São Paulo, Brasil</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BE WATER — Identidade Dark Mar. Todos os direitos reservados.</p>
+            <a href="mailto:ola@bewater.com.br?subject=Privacidade">Privacidade &amp; Termos</a>
+        </div>
+    </footer>
+</body>
+</html>

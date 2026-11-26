@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o arsenal BeWater: equipamentos de hidratação e movimento com identidade Dark Mar.">
+    <title>Coleção Dark Mar | BeWater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Aviso promocional interativo -->
+    <div class="header">
+        <p>
+            <span>🦈 Arsenal completo com <strong>10% OFF</strong> usando o cupom</span>
+            <button type="button" class="coupon-pill" data-copiar-cupom="BEWATER10" title="Clique para copiar o cupom">
+                BEWATER10 <span>📋</span>
+            </button>
+        </p>
+    </div>
+
+    <!-- Menu para navegar pelo site -->
+    <nav class="navbar" aria-label="Menu de navegação">
+        <a href="Index.html" class="navbar-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 17c3-6 7-11 14-13-2 5-2 9 1 13H3Z" stroke-linejoin="round"/>
+                <path d="M2 20c2.5-1 5-1 7.5 0s5 1 7.5 0 3.5-1 5 0" stroke-linecap="round"/>
+            </svg>
+            <span>BE WATER</span>
+        </a>
+        <div class="navbar-links">
+            <a href="Index.html#filosofia">Instinto Tubarão</a>
+            <a href="Produtos.html" aria-current="page">Coleção</a>
+            <a href="Index.html#fluxo-diario">Fluxo Diário</a>
+            <a href="Index.html#contato">Contato</a>
+            <a href="Admin.html">Painel Admin</a>
+            <a href="Cadastro.html#conta" class="nav-cart-btn">
+                <span>Conta &amp; Carrinho</span>
+                <span class="nav-cart-badge" data-contador-carrinho-nav>0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Catálogo com os produtos disponíveis -->
+    <main class="catalog-page" id="colecao">
+        <header class="catalog-heading">
+            <div>
+                <p class="eyebrow">A COLEÇÃO ABISSAL</p>
+                <h1>The Apex Vessel Collection</h1>
+            </div>
+            <p>Artefatos de hidratação, filtragem e movimento forjados para quem domina as profundezas do próprio ritmo.</p>
+        </header>
+
+        <!-- Filtros rápidos de categoria para navegação fluida -->
+        <div class="catalog-Subbar">
+            <div class="catalog-filter-pills" role="group" aria-label="Filtrar por categoria">
+                <button type="button" class="filter-pill is-active" data-filtro-catalogo="todos">Todos os Equipamentos</button>
+                <button type="button" class="filter-pill" data-filtro-catalogo="Hidratação">Hidratação</button>
+                <button type="button" class="filter-pill" data-filtro-catalogo="Movimento">Movimento</button>
+                <button type="button" class="filter-pill" data-filtro-catalogo="Equilíbrio">Equilíbrio</button>
+                <button type="button" class="filter-pill" data-filtro-catalogo="Acessórios">Acessórios</button>
+            </div>
+        </div>
+
+        <!-- Cartões com imagem, informações e botão de compra -->
+        <section class="catalog-grid" aria-label="Produtos do catálogo">
+            <!-- Produto 1: Garrafa -->
+            <article class="catalog-card" id="garrafa" data-categoria-card="Hidratação">
+                <a class="catalog-image" href="Index.html#contato" aria-label="Consultar a Garrafa SejaÁgua">
+                    <img src="imagens/garrafa1.png" alt="Garrafa SejaÁgua com tampa esportiva e infusor">
+                    <span class="catalog-badge">Hidratação</span>
+                </a>
+                <div class="catalog-card-content">
+                    <p class="product-category">HIDRATAÇÃO DIÁRIA • SKU: BW-001</p>
+                    <h2>Garrafa SejaÁgua</h2>
+                    <p class="product-description">Design ergonômico de alta resistência com tampa esportiva de abertura rápida e alça tática.</p>
+                    <ul class="product-tags" aria-label="Características">
+                        <li>750ml</li>
+                        <li>Tampa esportiva</li>
+                        <li>Livre de BPA</li>
+                    </ul>
+                    <p class="product-price">R$ 89,90</p>
+                    <button class="product-cta" type="button" data-adicionar-ao-carrinho data-id="BW-001" data-nome="Garrafa SejaÁgua" data-preco="89.90" data-imagem="imagens/garrafa1.png">Adicionar ao carrinho</button>
+                </div>
+            </article>
+
+            <!-- Produto 2: Camiseta -->
+            <article class="catalog-card" id="camiseta" data-categoria-card="Movimento">
+                <a class="catalog-image" href="Index.html#contato" aria-label="Consultar a Camiseta SejaÁgua">
+                    <img src="imagens/camiseta1.png" alt="Camiseta esportiva azul SejaÁgua">
+                    <span class="catalog-badge">Movimento</span>
+                </a>
+                <div class="catalog-card-content">
+                    <p class="product-category">VISTA O SEU FLUXO • SKU: BW-002</p>
+                    <h2>Camiseta SejaÁgua</h2>
+                    <p class="product-description">Malha tecnológica respirável com corte hidrodinâmico, projetada para treinos intensos.</p>
+                    <ul class="product-tags" aria-label="Características">
+                        <li>Secagem rápida</li>
+                        <li>Ultra leve (220g)</li>
+                        <li>Proteção UV</li>
+                    </ul>
+                    <p class="product-price">R$ 129,90</p>
+                    <button class="product-cta" type="button" data-adicionar-ao-carrinho data-id="BW-002" data-nome="Camiseta SejaÁgua" data-preco="129.90" data-imagem="imagens/camiseta1.png">Adicionar ao carrinho</button>
+                </div>
+            </article>
+
+            <!-- Produto 3: Eletrólitos -->
+            <article class="catalog-card" id="eletrolitos" data-categoria-card="Equilíbrio">
+                <a class="catalog-image" href="Index.html#contato" aria-label="Consultar os Eletrólitos SejaÁgua">
+                    <img src="imagens/eletrolito1.png" alt="Suplemento de eletrólitos sabor limão SejaÁgua">
+                    <span class="catalog-badge">Equilíbrio</span>
+                </a>
+                <div class="catalog-card-content">
+                    <p class="product-category">HIDRATAÇÃO E ENERGIA • SKU: BW-003</p>
+                    <h2>Eletrólitos SejaÁgua</h2>
+                    <p class="product-description">Complexo mineral isotônico zero açúcar sabor limão para máxima resistência muscular e foco.</p>
+                    <ul class="product-tags" aria-label="Características">
+                        <li>Sabor Limão</li>
+                        <li>Zero Açúcar</li>
+                        <li>25 Porções (300g)</li>
+                    </ul>
+                    <p class="product-price">R$ 59,90</p>
+                    <button class="product-cta" type="button" data-adicionar-ao-carrinho data-id="BW-003" data-nome="Eletrólitos SejaÁgua" data-preco="59.90" data-imagem="imagens/eletrolito1.png">Adicionar ao carrinho</button>
+                </div>
+            </article>
+
+            <!-- Produto 4: Filtro Portátil (aproveita a imagem carrossel3.png) -->
+            <article class="catalog-card" id="filtro" data-categoria-card="Acessórios">
+                <a class="catalog-image" href="Index.html#contato" aria-label="Consultar o Filtro Portátil SejaÁgua">
+                    <img src="imagens/carrossel3.png" alt="Filtro Portátil SejaÁgua para aventuras e trilhas">
+                    <span class="catalog-badge">Acessórios</span>
+                </a>
+                <div class="catalog-card-content">
+                    <p class="product-category">AUTONOMIA OUTDOOR • SKU: BW-004</p>
+                    <h2>Filtro Portátil SejaÁgua</h2>
+                    <p class="product-description">Sistema de microfiltração portátil para expedições, garantindo água pura em qualquer ambiente.</p>
+                    <ul class="product-tags" aria-label="Características">
+                        <li>Microfiltração 99,9%</li>
+                        <li>Ultra compacto</li>
+                        <li>Kit completo</li>
+                    </ul>
+                    <p class="product-price">R$ 149,90</p>
+                    <button class="product-cta" type="button" data-adicionar-ao-carrinho data-id="BW-004" data-nome="Filtro Portátil SejaÁgua" data-preco="149.90" data-imagem="imagens/carrossel3.png">Adicionar ao carrinho</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="brand" href="Index.html">◉ BE WATER // DARK MAR</a>
+                <p>Equipamentos de hidratação e alta performance para quem se destaca como um tubarão entre os demais. Seja fluido, seja implacável.</p>
+            </div>
+            <div class="footer-links">
+                <h2>Navegar</h2>
+                <a href="Index.html#filosofia">Instinto Tubarão</a>
+                <a href="#colecao">Coleção</a>
+                <a href="Index.html#fluxo-diario">Fluxo Diário</a>
+                <a href="Admin.html">Painel Admin</a>
+            </div>
+            <div class="footer-contact">
+                <h2>Contato</h2>
+                <a href="mailto:ola@bewater.com.br">ola@bewater.com.br</a>
+                <a href="tel:+551140000000">+55 11 4000-0000</a>
+                <span>São Paulo, Brasil</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BE WATER — Identidade Dark Mar. Todos os direitos reservados.</p>
+            <a href="mailto:ola@bewater.com.br?subject=Privacidade">Privacidade &amp; Termos</a>
+        </div>
+    </footer>
+</body>
+</html>

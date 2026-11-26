@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comando Administrativo Dark Mar | BeWater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+    <!-- Menu Superior Hidrodinâmico -->
+    <nav class="navbar" aria-label="Menu de navegação">
+        <a href="Index.html" class="navbar-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 17c3-6 7-11 14-13-2 5-2 9 1 13H3Z" stroke-linejoin="round"/>
+                <path d="M2 20c2.5-1 5-1 7.5 0s5 1 7.5 0 3.5-1 5 0" stroke-linecap="round"/>
+            </svg>
+            <span>BE WATER // ADMIN</span>
+        </a>
+        <div class="navbar-links">
+            <a href="Index.html">Início</a>
+            <a href="Produtos.html">Ver Loja</a>
+            <a href="Cadastro.html#conta">Conta / Carrinho</a>
+            <a href="Admin.html" aria-current="page" class="active-admin">Comando Admin</a>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- REQUISITO 1: Cabeçalho do Dashboard com opções de CADASTRAR, LISTAR e VISÃO GERAL -->
+        <header class="dashboard-header">
+            <div class="dashboard-title-block">
+                <p class="eyebrow">CENTRO DE COMANDO ABISSAL</p>
+                <h1>Gestão de Arsenal &amp; Estoque BeWater</h1>
+                <p class="dashboard-subtitle">Controle em tempo real sincronizado com a vitrine da loja e o catálogo Dark Mar.</p>
+            </div>
+            <div class="dashboard-menu">
+                <button type="button" id="btn-aba-cadastrar" class="btn-menu active">
+                    <span>+ CADASTRAR</span>
+                </button>
+                <button type="button" id="btn-aba-listar" class="btn-menu">
+                    <span>&#9776; LISTAR (<span id="contador-itens">0</span>)</span>
+                </button>
+                <button type="button" id="btn-aba-metricas" class="btn-menu">
+                    <span>&#9673; INTELIGÊNCIA &amp; MÉTRICAS</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- NOVO RECURSO: Cards de Indicadores (KPIs em Tempo Real) -->
+        <section class="kpi-grid" aria-label="Indicadores em tempo real">
+            <article class="kpi-card">
+                <span class="kpi-label">SKUs Ativos</span>
+                <strong class="kpi-value" id="kpi-total-skus">0</strong>
+                <small class="kpi-foot">Equipamentos no catálogo</small>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">Unidades em Estoque</span>
+                <strong class="kpi-value" id="kpi-total-unidades">0</strong>
+                <small class="kpi-foot">Volume físico disponível</small>
+            </article>
+            <article class="kpi-card kpi-card-highlight">
+                <span class="kpi-label">Valor Total em Estoque</span>
+                <strong class="kpi-value" id="kpi-valor-estoque">R$ 0,00</strong>
+                <small class="kpi-foot">Patrimônio líquido estimado</small>
+            </article>
+            <article class="kpi-card kpi-card-alert">
+                <span class="kpi-label">Alerta de Reposição</span>
+                <strong class="kpi-value" id="kpi-estoque-baixo">0</strong>
+                <small class="kpi-foot">Itens com menos de 15 un.</small>
+            </article>
+        </section>
+
+        <!-- Mensagem de aviso (sucesso ou erro) -->
+        <div id="mensagem-sistema" class="alerta" hidden></div>
+
+        <!-- =======================================================
+             REQUISITO 2 e 3: TELA DE CADASTRAR (12 campos + Máscaras + Validações)
+        ======================================================== -->
+        <section id="tela-cadastrar" class="painel-card">
+            <div class="painel-card-top">
+                <div>
+                    <h2 id="titulo-formulario">Cadastrar Novo Item do Projeto</h2>
+                    <p class="painel-subtitulo">Preencha todos os 12 campos obrigatórios (*) abaixo para sincronizar na loja.</p>
+                </div>
+                <div class="painel-quick-tools">
+                    <button type="button" id="btn-gerar-sku" class="btn-util" title="Gerar próximo código SKU automaticamente">
+                        ⚡ Gerar SKU Automático
+                    </button>
+                </div>
+            </div>
+
+            <form id="form-produto" novalidate>
+                <input type="hidden" id="campo-indice-edicao" value="">
+
+                <div class="grid-campos">
+                    <!-- Item 1: Código SKU -->
+                    <div class="grupo-campo">
+                        <label for="sku">1. Código SKU *</label>
+                        <input type="text" id="sku" placeholder="Ex: BW-005" maxlength="10">
+                        <small class="erro" id="erro-sku"></small>
+                    </div>
+
+                    <!-- Item 2: Nome do Produto -->
+                    <div class="grupo-campo">
+                        <label for="nome">2. Nome do Produto *</label>
+                        <input type="text" id="nome" placeholder="Ex: Garrafa Térmica Shark">
+                        <small class="erro" id="erro-nome"></small>
+                    </div>
+
+                    <!-- Item 3: Categoria -->
+                    <div class="grupo-campo">
+                        <label for="categoria">3. Categoria *</label>
+                        <select id="categoria">
+                            <option value="">Selecione...</option>
+                            <option value="Hidratação">Hidratação</option>
+                            <option value="Movimento (Vestuário)">Movimento (Vestuário)</option>
+                            <option value="Equilíbrio (Suplementos)">Equilíbrio (Suplementos)</option>
+                            <option value="Acessórios">Acessórios</option>
+                        </select>
+                        <small class="erro" id="erro-categoria"></small>
+                    </div>
+
+                    <!-- Item 4: Preço Unitário -->
+                    <div class="grupo-campo">
+                        <label for="preco">4. Preço de Venda (R$) *</label>
+                        <input type="text" id="preco" placeholder="0,00" maxlength="12">
+                        <small class="erro" id="erro-preco"></small>
+                    </div>
+
+                    <!-- Item 5: Quantidade em Estoque -->
+                    <div class="grupo-campo">
+                        <label for="quantidade">5. Quantidade em Estoque *</label>
+                        <input type="number" id="quantidade" placeholder="Ex: 50" min="1">
+                        <small class="erro" id="erro-quantidade"></small>
+                    </div>
+
+                    <!-- Item 6: Peso ou Volume -->
+                    <div class="grupo-campo">
+                        <label for="peso">6. Peso / Capacidade *</label>
+                        <input type="text" id="peso" placeholder="Ex: 750ml ou 300g">
+                        <small class="erro" id="erro-peso"></small>
+                    </div>
+
+                    <!-- Item 7: Data de Fabricação -->
+                    <div class="grupo-campo">
+                        <label for="lote">7. Data de Fabricação *</label>
+                        <input type="text" id="lote" placeholder="DD/MM/AAAA" maxlength="10">
+                        <small class="erro" id="erro-lote"></small>
+                    </div>
+
+                    <!-- Item 8: Nome do Fornecedor -->
+                    <div class="grupo-campo">
+                        <label for="fornecedor">8. Empresa Fornecedora *</label>
+                        <input type="text" id="fornecedor" placeholder="Ex: AcquaVessel Ltda">
+                        <small class="erro" id="erro-fornecedor"></small>
+                    </div>
+
+                    <!-- Item 9: CNPJ do Fornecedor -->
+                    <div class="grupo-campo">
+                        <label for="cnpj">9. CNPJ do Fornecedor *</label>
+                        <input type="text" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18">
+                        <small class="erro" id="erro-cnpj"></small>
+                    </div>
+
+                    <!-- Item 10: Telefone de Contato -->
+                    <div class="grupo-campo">
+                        <label for="telefone">10. Telefone do Fornecedor *</label>
+                        <input type="text" id="telefone" placeholder="(00) 00000-0000" maxlength="15">
+                        <small class="erro" id="erro-telefone"></small>
+                    </div>
+
+                    <!-- Item 11: CEP do Galpão -->
+                    <div class="grupo-campo">
+                        <label for="cep">11. CEP do Galpão *</label>
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+                        <small class="erro" id="erro-cep"></small>
+                    </div>
+
+                    <!-- Item 12: Imagem do Produto (Upload + Galeria Rápida) -->
+                    <div class="grupo-campo grupo-campo-imagem">
+                        <label for="imagem">12. Imagem do Produto *</label>
+                        <input type="file" id="imagem" accept="image/*">
+                        <div class="galeria-rapida" aria-label="Ou escolha uma imagem oficial da galeria">
+                            <span>Ou selecione da galeria:</span>
+                            <div class="galeria-botoes">
+                                <button type="button" class="btn-preset-img" data-preset-img="imagens/garrafa1.png">Garrafa</button>
+                                <button type="button" class="btn-preset-img" data-preset-img="imagens/camiseta1.png">Camiseta</button>
+                                <button type="button" class="btn-preset-img" data-preset-img="imagens/eletrolito1.png">Eletrólitos</button>
+                                <button type="button" class="btn-preset-img" data-preset-img="imagens/carrossel3.png">Filtro</button>
+                                <button type="button" class="btn-preset-img" data-preset-img="imagens/bewater-artigo.jpg">Térmica</button>
+                            </div>
+                        </div>
+                        <img id="preview-imagem" class="preview-img" alt="Pré-visualização do produto" hidden>
+                        <small class="erro" id="erro-imagem"></small>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação do Formulário -->
+                <div class="acoes-formulario">
+                    <button type="submit" id="btn-salvar" class="btn-principal">Cadastrar Equipamento</button>
+                    <button type="button" id="btn-cancelar" class="btn-secundario" hidden>Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =======================================================
+             REQUISITO 4, 5 e 6: TELA DE LISTAR (Com Busca, Filtros, Imagem, Editar e Excluir)
+        ======================================================== -->
+        <section id="tela-listar" class="painel-card" hidden>
+            <div class="painel-card-top">
+                <div>
+                    <h2>Itens Cadastrados no Sistema</h2>
+                    <p class="painel-subtitulo">Lista atualizada em tempo de execução. Pesquise, filtre, ajuste o estoque ou edite cada registro.</p>
+                </div>
+                <div class="painel-quick-tools">
+                    <button type="button" id="btn-exportar-csv" class="btn-util">⬇ Exportar CSV</button>
+                    <button type="button" id="btn-exportar-json" class="btn-util">⬇ Backup JSON</button>
+                    <button type="button" id="btn-restaurar-padrao" class="btn-util btn-util-warn">↺ Restaurar Padrão</button>
+                </div>
+            </div>
+
+            <!-- Barra de Pesquisa, Filtro e Ordenação -->
+            <div class="toolbar-listagem">
+                <div class="toolbar-search">
+                    <input type="search" id="busca-tabela" placeholder="🔍 Buscar por nome, SKU, fornecedor ou CNPJ..." aria-label="Buscar produtos">
+                </div>
+                <div class="toolbar-filters">
+                    <select id="filtro-categoria-tabela" aria-label="Filtrar por categoria">
+                        <option value="todas">Todas as Categorias</option>
+                        <option value="Hidratação">Hidratação</option>
+                        <option value="Movimento (Vestuário)">Movimento (Vestuário)</option>
+                        <option value="Equilíbrio (Suplementos)">Equilíbrio (Suplementos)</option>
+                        <option value="Acessórios">Acessórios</option>
+                    </select>
+                    <select id="filtro-estoque-tabela" aria-label="Filtrar por nível de estoque">
+                        <option value="todos">Todos os Estoques</option>
+                        <option value="baixo">Estoque Crítico (&lt; 15 un.)</option>
+                        <option value="normal">Estoque Saudável (&#8805; 15 un.)</option>
+                    </select>
+                    <select id="ordenar-tabela" aria-label="Ordenar lista">
+                        <option value="padrao">Ordem de Cadastro</option>
+                        <option value="nome-asc">Nome (A → Z)</option>
+                        <option value="preco-desc">Maior Preço</option>
+                        <option value="preco-asc">Menor Preço</option>
+                        <option value="estoque-asc">Menor Estoque</option>
+                        <option value="estoque-desc">Maior Estoque</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabela-container">
+                <table class="tabela-dados">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>SKU</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Capacidade</th>
+                            <th>Fabricação</th>
+                            <th>Fornecedor / CNPJ</th>
+                            <th>Telefone / CEP</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             NOVO RECURSO: TELA DE INTELIGÊNCIA & MÉTRICAS DO NEGÓCIO
+        ======================================================== -->
+        <section id="tela-metricas" class="painel-card" hidden>
+            <div class="painel-card-top">
+                <div>
+                    <h2>Inteligência de Estoque &amp; Ecossistema Dark Mar</h2>
+                    <p class="painel-subtitulo">Análise de distribuição por categoria, saúde do inventário e contas ativas no navegador.</p>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <article class="analytics-panel">
+                    <h3>Distribuição de Valor por Categoria</h3>
+                    <div id="grafico-categorias" class="bars-list"></div>
+                </article>
+
+                <article class="analytics-panel">
+                    <h3>Radar de Reposição (Estoque &lt; 25 un.)</h3>
+                    <ul id="lista-alertas-estoque" class="alert-stock-list"></ul>
+                </article>
+
+                <article class="analytics-panel">
+                    <h3>Contas Registradas no Navegador</h3>
+                    <ul id="lista-contas-admin" class="accounts-admin-list"></ul>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Customizado de Confirmação de Exclusão Dark Mar -->
+    <div id="modal-exclusao" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <p class="eyebrow">CONFIRMAÇÃO DE SEGURANÇA</p>
+            <h3 id="modal-titulo">Excluir equipamento do arsenal?</h3>
+            <p id="modal-texto">Deseja realmente remover este item?</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-modal-cancelar" class="btn-secundario">Cancelar</button>
+                <button type="button" id="btn-modal-confirmar" class="btn-excluir">Sim, Excluir Registro</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
